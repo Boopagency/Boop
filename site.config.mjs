@@ -18,5 +18,8 @@ export const pages = [
   { path: '/link/', file: 'link/index.html', title: 'Jabez Oliveira | Boop', description: 'Jabez Oliveira, fundador e CEO da Boop. Gestão de marca e crescimento: converse com a equipe pelo WhatsApp.', index: false },
   { path: '/link-na-bio/', file: 'link-na-bio/index.html', title: 'Link na bio que capta clientes | Boop', description: 'Link na bio feito pela Boop: a cara da sua marca, formulário antes do WhatsApp e a origem de cada contato. R$ 97, pagamento único.', index: true,
     image: { src: '/assets/link-na-bio/og-link-na-bio.jpg', width: 1200, height: 630, alt: 'Link na bio. R$ 97, pagamento único. Três celulares com páginas de link na bio.' } },
+  { path: '/falacomorg/', file: 'falacomorg/index.html', title: 'Fala Comorg | Comunicação Organizacional UTFPR', description: 'Links da Fala Comorg, perfil oficial do curso de Comunicação Organizacional da UTFPR Curitiba: newsletter, notícias, o curso e contatos.', index: false,
+    siteName: 'Fala Comorg', icon: { png: '/assets/falacomorg/icone-192.png', apple: '/assets/falacomorg/icone-180.png' },
+    image: { src: '/assets/falacomorg/og.jpg', width: 1200, height: 630, alt: 'Fala Comorg, Comunicação Organizacional da UTFPR: a boca em retícula grita o nome do perfil.' } },
   { path: '/404.html', file: '404.html', title: 'Página não encontrada | Boop', description: 'Não encontramos esta página. Volte ao início ou converse com a Boop.', index: false },
 ];

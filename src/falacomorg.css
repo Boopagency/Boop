@@ -1,0 +1,240 @@
+@import '@fontsource/barlow-condensed/latin-700.css';
+@import '@fontsource/barlow-condensed/latin-800.css';
+@import '@fontsource/barlow-condensed/latin-700-italic.css';
+@import '@fontsource/barlow/latin-400.css';
+@import '@fontsource/barlow/latin-500.css';
+@import '@fontsource/barlow/latin-600.css';
+
+/* Link na bio da Fala Comorg: colagem de recorte (boca em retícula, papel, fita),
+   roxo e amarelo da marca e letra condensada, como nos posts e no site deles. */
+
+:root {
+  --roxo: #6B1B9A;        /* círculo do logo, topo e rodapé do site */
+  --roxo-fundo: #5C1586;
+  --roxo-tinta: #241038;  /* texto sobre papel e amarelo */
+  --amarelo: #FFBF00;
+  --lavanda: #B69EDF;     /* o "FALA" do logo; só em texto grande */
+  --lavanda-clara: #E6DCF7;
+  --papel: #F7F3EA;
+  --ouro: #C28B4F;        /* a linha solta do banner */
+  --sombra: #2A0B44;
+  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --texto: 'Barlow', system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--roxo); }
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--roxo);
+  color: #fff;
+  font: 400 16px/1.5 var(--texto);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; -webkit-tap-highlight-color: transparent; }
+img { display: block; max-width: 100%; height: auto; }
+svg { flex-shrink: 0; }
+:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 3px; }
+.skip-link {
+  position: fixed; top: 8px; left: 8px; z-index: 10; padding: 12px 16px;
+  background: var(--amarelo); color: var(--roxo-tinta); font-weight: 600;
+  transform: translateY(-160%);
+}
+.skip-link:focus { transform: none; }
+/* Papel: o mesmo grão do resto do site. */
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: 5; pointer-events: none;
+  background: url('/assets/grain.svg'); opacity: .07; mix-blend-mode: overlay;
+}
+
+.fc { display: grid; }
+
+/* Capa -------------------------------------------------------------------- */
+
+.fc-stage {
+  position: relative; overflow: hidden;
+  padding: max(20px, env(safe-area-inset-top)) 20px 8px;
+}
+/* Retícula no canto, como nos posts. */
+.fc-stage::before {
+  content: ''; position: absolute; inset: 0 0 auto auto; width: 75%; height: 70%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, .2) 1.4px, transparent 1.9px) 0 0 / 9px 9px;
+  -webkit-mask-image: radial-gradient(circle at 100% 0, #000, transparent 70%);
+  mask-image: radial-gradient(circle at 100% 0, #000, transparent 70%);
+}
+
+.fc-profile { position: relative; display: flex; align-items: center; gap: 12px; margin: 0; }
+.fc-profile img { width: 48px; height: 48px; border-radius: 50%; box-shadow: 0 0 0 2px var(--amarelo); }
+.fc-profile p { display: grid; margin: 0; line-height: 1.25; }
+.fc-profile strong { font-weight: 600; }
+.fc-profile span { font-size: 14px; color: var(--lavanda-clara); }
+
+/* A boca grita para a direita; as linhas e as estrelas saem dela. */
+.fc-shout { position: relative; width: min(100%, 420px); margin: 14px auto 0; aspect-ratio: 10 / 7.6; }
+.fc-mouth {
+  position: absolute; z-index: 1; left: 4%; top: 0; width: 48%;
+  transform: rotate(-7deg); transform-origin: 60% 50%;
+  filter: drop-shadow(7px 9px 0 rgba(42, 11, 68, .55));
+}
+.fc-lines {
+  position: absolute; z-index: 1; left: 55%; top: 22%; width: 30%;
+  fill: none; stroke: var(--amarelo); stroke-width: 9; stroke-linecap: round;
+}
+.fc-squiggle {
+  position: absolute; left: -6%; top: -4%; width: 80%; overflow: visible;
+  fill: none; stroke: var(--ouro); stroke-width: 3; stroke-linecap: round;
+}
+.fc-star { position: absolute; fill: var(--lavanda); }
+.fc-star-a { width: 13%; right: 6%; top: 50%; }
+.fc-star-b { width: 7%; left: 0; top: 70%; fill: var(--amarelo); }
+
+.fc-title {
+  position: relative; margin: -4px 0 0;
+  font: 800 clamp(72px, 25vw, 132px)/.8 var(--display); text-transform: uppercase; letter-spacing: -.01em;
+}
+.fc-title span { display: block; }
+.fc-title span:first-child { color: var(--lavanda); font-size: .56em; margin-bottom: .06em; }
+.fc-title span:last-child { color: var(--amarelo); }
+.fc-lead { position: relative; max-width: 34ch; margin: 16px 0 0; font-size: 17px; color: var(--lavanda-clara); }
+
+/* Links ------------------------------------------------------------------- */
+
+.fc-links { display: grid; gap: 40px; padding: 28px 20px max(32px, env(safe-area-inset-bottom)); }
+
+/* Destaque: a newsletter num recorte amarelo, preso com fita. */
+.fc-feature {
+  position: relative; display: grid; gap: 6px; padding: 26px 22px 20px;
+  background: var(--amarelo); color: var(--roxo-tinta); text-decoration: none;
+  box-shadow: 0 6px 0 var(--sombra);
+  transform: rotate(-1.2deg);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.fc-feature::after {
+  content: ''; position: absolute; inset: 0 0 auto auto; width: 45%; height: 60%; pointer-events: none;
+  background: radial-gradient(circle, rgba(107, 27, 154, .22) 1.4px, transparent 1.9px) 0 0 / 8px 8px;
+  -webkit-mask-image: radial-gradient(circle at 100% 0, #000, transparent 75%);
+  mask-image: radial-gradient(circle at 100% 0, #000, transparent 75%);
+}
+.fc-tape {
+  position: absolute; top: -12px; left: 50%; width: 96px; height: 26px; margin-left: -48px;
+  background: rgba(247, 243, 234, .78); transform: rotate(3deg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+}
+.fc-eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 700 14px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--roxo);
+}
+.fc-eyebrow svg { width: 14px; height: 14px; fill: currentColor; }
+.fc-feature-title { font: 800 clamp(38px, 11vw, 52px)/.92 var(--display); text-transform: uppercase; }
+.fc-feature-title em, .fc-h2 em { font-style: italic; font-weight: 700; }
+.fc-feature-title em { display: block; color: var(--roxo); }
+.fc-feature-text { font-size: 16px; }
+.fc-feature-cta {
+  display: inline-flex; align-items: center; justify-self: start; gap: 8px; margin-top: 10px;
+  min-height: 48px; padding: 0 20px; border-radius: 999px;
+  background: var(--roxo); color: #fff; font-weight: 600;
+}
+.fc-feature-cta svg { width: 18px; height: 18px; }
+
+.fc-group { display: grid; gap: 16px; }
+.fc-h2 { margin: 0; font: 800 34px/1 var(--display); text-transform: uppercase; }
+.fc-h2 em { color: var(--amarelo); }
+
+.fc-facts {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+  margin: 0; padding: 14px 0 4px; list-style: none; border-top: 1px solid rgba(230, 220, 247, .3);
+}
+.fc-facts li { display: grid; align-content: start; gap: 4px; }
+.fc-facts strong { font: 800 38px/1 var(--display); color: var(--amarelo); }
+.fc-facts span { font-size: 13px; line-height: 1.3; color: var(--lavanda-clara); }
+
+/* Cada link é uma tira de papel, levemente torta, que endireita no toque. */
+.fc-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.fc-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 72px; padding: 14px 14px 14px 18px;
+  background: var(--papel); color: var(--roxo-tinta); text-decoration: none;
+  box-shadow: 0 4px 0 var(--sombra);
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+.fc-list li:nth-child(3n+1) .fc-link { transform: rotate(.5deg); }
+.fc-list li:nth-child(3n+2) .fc-link { transform: rotate(-.6deg); }
+.fc-list li:nth-child(3n) .fc-link { transform: rotate(.3deg); }
+.fc-link > span { display: grid; gap: 2px; }
+.fc-link strong { font: 800 23px/1.05 var(--display); text-transform: uppercase; }
+.fc-link small { font-size: 14px; line-height: 1.35; color: #5A4A6E; }
+.fc-link svg {
+  width: 40px; height: 40px; padding: 10px; border-radius: 50%;
+  background: var(--roxo); color: #fff;
+  transition: background-color .2s var(--ease), color .2s var(--ease);
+}
+@media (hover: hover) {
+  .fc-list .fc-link:hover, .fc-feature:hover { transform: rotate(0) translateY(-3px); }
+  .fc-link:hover { box-shadow: 0 7px 0 var(--sombra); }
+  .fc-link:hover svg { background: var(--amarelo); color: var(--roxo-tinta); }
+  .fc-feature:hover { box-shadow: 0 9px 0 var(--sombra); }
+}
+.fc-list .fc-link:active, .fc-feature:active { transform: rotate(0) translateY(3px); box-shadow: 0 1px 0 var(--sombra); }
+
+/* Contatos: uma ficha só, com os quatro e-mails. */
+.fc-card { margin: 0; padding: 4px 18px; list-style: none; background: var(--papel); color: var(--roxo-tinta); box-shadow: 0 4px 0 var(--sombra); }
+.fc-card li + li { border-top: 1px dashed rgba(36, 16, 56, .25); }
+.fc-card a {
+  display: grid; gap: 2px; padding: 14px 0; min-height: 44px;
+  font-weight: 500; text-decoration: underline; text-decoration-color: rgba(107, 27, 154, .35); text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.fc-card a:hover { text-decoration-color: var(--roxo); }
+.fc-card span { font: 700 14px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--roxo); text-decoration: none; display: block; }
+
+.fc-footer { display: grid; gap: 14px; justify-items: center; text-align: center; font-size: 14px; color: var(--lavanda-clara); }
+.fc-footer p { max-width: 40ch; margin: 0; }
+.fc-social { display: flex; gap: 12px; }
+.fc-social a {
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  border: 2px solid var(--amarelo); color: var(--amarelo);
+  transition: background-color .2s var(--ease), color .2s var(--ease);
+}
+.fc-social a:hover { background: var(--amarelo); color: var(--roxo-tinta); }
+.fc-social svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
+.fc-social .fc-dot { fill: currentColor; stroke: none; }
+.fc-credit { font-size: 13px; opacity: .8; }
+
+/* Computador: capa fixa à esquerda, links à direita (como o link da Boop). */
+@media (min-width: 960px) {
+  .fc { grid-template-columns: minmax(0, 1fr) minmax(0, 600px); min-height: 100svh; }
+  .fc-stage {
+    position: sticky; top: 0; height: 100svh;
+    display: flex; flex-direction: column; padding: 40px clamp(40px, 6vw, 96px);
+  }
+  /* Tudo cabe na altura da tela: a boca e o título crescem com ela. */
+  .fc-shout { width: min(100%, 52vh); margin: auto 0 0; }
+  .fc-title { font-size: clamp(96px, min(12vw, 17vh), 184px); }
+  .fc-lead { margin-bottom: auto; }
+  .fc-lead { font-size: 19px; }
+  .fc-links { background: var(--roxo-fundo); padding: 72px 56px 48px; align-content: start; }
+}
+
+/* Entrada: a boca chega gritando, o resto sobe em sequência. */
+@media (prefers-reduced-motion: no-preference) {
+  .fc-mouth { animation: fc-grito .7s var(--ease) both; }
+  .fc-lines path { stroke-dasharray: 80; animation: fc-traco .5s .35s var(--ease) both, fc-eco 2.4s 1.2s ease-in-out infinite; }
+  .fc-squiggle path { stroke-dasharray: 700; animation: fc-traco-longo 1.4s .2s var(--ease) both; }
+  .fc-star { animation: fc-pisca 3s ease-in-out infinite; }
+  .fc-star-b { animation-delay: 1.5s; }
+  .fc-in, .fc-group, .fc-footer { animation: fc-sobe .6s var(--ease) both; }
+  .fc-title { animation-delay: .1s; }
+  .fc-lead { animation-delay: .18s; }
+  .fc-feature { animation-delay: .26s; }
+  .fc-group:nth-of-type(1) { animation-delay: .34s; }
+  .fc-group:nth-of-type(2) { animation-delay: .42s; }
+  .fc-group:nth-of-type(3), .fc-footer { animation-delay: .5s; }
+}
+@keyframes fc-grito { from { opacity: 0; transform: rotate(-18deg) scale(.85); } }
+@keyframes fc-traco { from { stroke-dashoffset: 80; } }
+@keyframes fc-traco-longo { from { stroke-dashoffset: 700; } }
+@keyframes fc-eco { 50% { opacity: .45; } }
+@keyframes fc-pisca { 50% { transform: rotate(45deg) scale(.8); } }
+@keyframes fc-sobe { from { opacity: 0; translate: 0 16px; } }

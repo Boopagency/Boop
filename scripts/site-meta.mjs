@@ -30,7 +30,7 @@ export function head(page) {
   <meta name="robots" content="${page.index ? 'index, follow, max-image-preview:large' : 'noindex, follow'}" />
   ${page.index ? `<link rel="canonical" href="${site.url}${page.path}" />` : ''}
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Boop" />
+  <meta property="og:site_name" content="${escape(page.siteName || site.name)}" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:title" content="${escape(page.title)}" />
   <meta property="og:description" content="${escape(page.description)}" />
@@ -45,10 +45,11 @@ export function head(page) {
   <meta name="twitter:description" content="${escape(page.description)}" />
   <meta name="twitter:image" content="${site.url}${img.src}" />
   <meta name="twitter:image:alt" content="${escape(img.alt)}" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  ${page.icon ? `<link rel="icon" type="image/png" sizes="192x192" href="${page.icon.png}" />
+  <link rel="apple-touch-icon" sizes="180x180" href="${page.icon.apple}" />` : `<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="manifest" href="/site.webmanifest" />`}
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   ${page.path === '/' ? `<script type="application/ld+json">${json}</script>` : ''}`;
 }
