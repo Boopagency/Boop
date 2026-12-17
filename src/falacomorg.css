@@ -181,13 +181,14 @@ body::after {
 /* Contatos: uma ficha só, com os quatro e-mails. */
 .fc-card { margin: 0; padding: 4px 18px; list-style: none; background: var(--papel); color: var(--roxo-tinta); box-shadow: 0 4px 0 var(--sombra); }
 .fc-card li + li { border-top: 1px dashed rgba(36, 16, 56, .25); }
+.fc-card li { display: grid; gap: 4px; padding: 14px 0; }
 .fc-card a {
-  display: grid; gap: 2px; padding: 14px 0; min-height: 44px;
+  justify-self: start; padding: 2px 0;
   font-weight: 500; text-decoration: underline; text-decoration-color: rgba(107, 27, 154, .35); text-underline-offset: 3px;
   overflow-wrap: anywhere;
 }
 .fc-card a:hover { text-decoration-color: var(--roxo); }
-.fc-card span { font: 700 14px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--roxo); text-decoration: none; display: block; }
+.fc-card span { font: 700 14px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--roxo); }
 
 .fc-footer { display: grid; gap: 14px; justify-items: center; text-align: center; font-size: 14px; color: var(--lavanda-clara); }
 .fc-footer p { max-width: 40ch; margin: 0; }
@@ -230,7 +231,8 @@ body::after {
   .fc-feature { animation-delay: .26s; }
   .fc-group:nth-of-type(1) { animation-delay: .34s; }
   .fc-group:nth-of-type(2) { animation-delay: .42s; }
-  .fc-group:nth-of-type(3), .fc-footer { animation-delay: .5s; }
+  .fc-group:nth-of-type(3) { animation-delay: .5s; }
+  .fc-group:nth-of-type(4), .fc-footer { animation-delay: .58s; }
 }
 @keyframes fc-grito { from { opacity: 0; transform: rotate(-18deg) scale(.85); } }
 @keyframes fc-traco { from { stroke-dashoffset: 80; } }
